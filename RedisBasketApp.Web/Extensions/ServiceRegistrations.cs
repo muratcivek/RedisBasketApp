@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RedisBasketApp.Web.Context;
 using RedisBasketApp.Web.Entities;
+using RedisBasketApp.Web.Services.Products;
 using RedisBasketApp.Web.Settings;
 
 namespace RedisBasketApp.Web.Extensions
@@ -32,6 +33,8 @@ namespace RedisBasketApp.Web.Extensions
                 redis.Connect();
                 return redis;
             });
+
+            services.AddScoped<IProductService, ProductService>();
         }
     }
 }
